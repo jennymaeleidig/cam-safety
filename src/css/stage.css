@@ -229,8 +229,8 @@ body[data-layout="1"] {
 
 body[data-layout="2"] {
   /* cam — upper-left, top-left corner held, scale 1.1 */
-  --slot-cam-left: 45;
-  --slot-cam-top: 15;
+  --slot-cam-left: 42;
+  --slot-cam-top: 6;
   --slot-cam-scale: 1.1;
 
   /* cam poses — this Layout shows the phase-2 pair */
