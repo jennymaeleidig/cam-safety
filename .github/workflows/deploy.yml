@@ -41,7 +41,7 @@ jobs:
         run: tweego -f sugarcube-2 -o dist/story.html src
 
       - name: Add custom domain
-        run: echo flocksafety.cam > dist/CNAME
+        run: echo safezone.cam > dist/CNAME
 
       - uses: actions/upload-pages-artifact@v3
         with:
