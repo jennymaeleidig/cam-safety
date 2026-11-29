@@ -1,0 +1,4 @@
+:: Anxious1
+<<set_layout 0>>
+<<cam_line "Doesn't all this make you worried, $name?">>
+/* TODO: yes, no, im not sure */ 

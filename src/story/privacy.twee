@@ -1,0 +1,52 @@
+:: Privacy1
+<<set_layout 1>>
+<<cam_line "It's hard to be aware of who really has access to your information.">>
+<<player_line "[[Continue->Privacy2]]">>
+
+:: Privacy2
+<<cam_line "Family, Friends, Your Employer...">>
+<<player_line "[[Continue->Privacy3]]">>
+
+:: Privacy3
+<<set_layout 2>>
+<<cam_line "The Government, Tech companies, Advertising companies...">>
+<<player_line "[[Continue->Privacy4]]">>
+
+:: Privacy4
+<<cam_line "It can be a lot to juggle mentally.">>
+<<player_line "[[Sure...->Privacy5]]">>
+
+:: Privacy5
+<<cam_line "Which of course is not to mention what data they even have access to.">>
+<<player_line "[[Continue->Privacy6]]">>
+
+:: Privacy6
+<<set_layout 1>>
+<<cam_line "Name, E-mail, Phone Number, Birthday...">>
+<<player_line "[[Continue->Privacy7]]">>
+
+:: Privacy7
+<<cam_line "Interests, Dislikes, Beliefs...">>
+<<player_line "[[Continue->Privacy8]]">>
+
+:: Privacy8
+<<set_layout 2>>
+<<cam_line "Location, Names of loved ones, Your chat messages...">>
+<<player_line "[[Continue->Privacy9]]">>
+
+:: Privacy9
+<<cam_line "I mean, the list really just keeps going—">>
+<<player_line "Hey! Cut to the chase. [[What is the point of bringing all this up?->Privacy10]]">>
+
+:: Privacy10
+<<set_layout 0>>
+<<cam_line "!!! Sorry about that $name. I Got a bit carried away there.">>
+<<player_line "[[It's alright.->Privacy11]]">>
+
+:: Privacy11
+<<cam_line "The point is... It's not possible to know what information about you is on the internet.">>
+<<player_line "[[Continue->Privacy12]]">>
+
+:: Privacy12
+<<cam_line "Much less who has access to what.">>
+<<player_line "[[Sure, that makes sense.->JustCurious]]">>

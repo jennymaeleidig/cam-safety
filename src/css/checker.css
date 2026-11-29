@@ -2,8 +2,8 @@
    Source: https://codepen.io/liamj/pen/GRGRgMj
    Accessed: 2026-10-22
    Modified by jennymaeleidig on 2026-10-22 — compiled from SCSS to plain
-   CSS; adapted for SugarCube (passage-tag visibility via body.checker,
-   selectors renamed to #tmem-bg/.pattern, --tmem-hue variable for per-layout
+   CSS; adapted for SugarCube (shown on every passage by default, selectors
+   renamed to #tmem-bg/.pattern, --tmem-hue variable for per-layout
    overrides, prefers-reduced-motion support added) */
 
 /* ===== Tokimeki-style animated checkerboard background =====
@@ -62,23 +62,12 @@ body[data-layout="4"] {
   overflow: hidden;
   z-index: -1;
   pointer-events: none;
-  display: none;
 }
 
-/* Only visible on passages tagged [checker] — SugarCube adds passage
-   tags to <body> as CSS classes. */
-body.checker #tmem-bg {
-  display: block;
-}
-
-/* Stage mode ([checker] and not [title], published by stage-mode.js as
-   body[data-stage-mode]): the same single layer letterboxes into the stage
-   box — the same --stage-w/--stage-h pair the .stage frame uses (measure.css) —
-   instead of covering the whole viewport. inset: 0 plus margin: auto centres
-   the fixed box on both axes. The rule above keeps reading SugarCube's tag
-   class, not the attribute: the title is tagged [checker] and is shell mode,
-   and this layer is the only page background there — so it must follow the
-   tag, which is on <body> at first paint, not a mode derived a beat later. */
+/* The story's background: shown on every passage, title included. No tag
+   gates it — stage-mode.js makes stage mode the story's default and the
+   title's [title] tag the shell-mode exception, and this layer follows that
+   split only for its geometry (the letterboxing rule below). */
 body[data-stage-mode] #tmem-bg {
   width: var(--stage-w);
   height: var(--stage-h);

@@ -42,8 +42,9 @@ so the two line up while the frame stays put.
 _Avoid_: state, expression, animation
 
 **Stage mode**:
-The display mode in which a `[checker]` passage renders inside the letterboxed
-stage frame instead of the reading shell. Derived from the passage's tags.
+The display mode in which a story passage renders inside the letterboxed stage
+frame instead of the reading shell. The default for every passage; a `[title]`
+tag opts into the shell. Derived from the passage's tags.
 _Avoid_: checker mode, play mode, stage
 
 **Slot**:

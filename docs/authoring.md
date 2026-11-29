@@ -6,9 +6,8 @@ element. The layout decides where a slot sits; the macro decides what it holds.
 
 ## Stage mode
 
-A passage tagged `[checker]` renders inside the stage frame. The title is
-tagged `[title checker]` and keeps the reading shell; so does any passage
-without a tag.
+Every passage renders inside the stage frame by default. The title is tagged
+`[title]` and keeps the reading shell — it is the story's only shell passage.
 
 In stage mode the player sees only what the line macros put in the slots.
 Passage prose, a bare `[[link]]` and a macro error never reach the screen. Put
@@ -84,6 +83,32 @@ beat.
 `<<system_line>>` arrives whole, with no reveal, no Voice and no pose change.
 Its links work at once. Unlike `<<cam_line>>`, it belongs only on Layout 4.
 
+## Form fields
+
+A line is wiki-processed, so SugarCube's input macros work inside
+`<<player_line>>`. A name prompt is the usual case:
+
+```text
+<<player_line "Your name, then Enter.<br><br><<textbox '$name' '' 'Next passage'>><br>[[Next->Next passage]]">>
+```
+
+`<<textbox>>` takes the variable's quoted _name_, a default value, and the
+passage that Enter goes to. Enter is a submit: the player does not have to
+click the link too. A blank line (`<br><br>`) before the field and a `<br>`
+after it set the field apart from the prompt and the way on. The field takes
+the bar's type and ink and is drawn as a rule under the text, dim until
+focused and the bar's ink once it has focus. It never draws a panel of its
+own — not the browser's field, not SugarCube's hover grey — so a focused
+field still reads as the player's line.
+
+Keep a text prompt with the field. An input holds no text for the Reveal to
+empty, so a prompt-less reply has nothing to hold and lands while Cam is still
+speaking. The field hides with the rest of a held reply and returns with the
+line.
+
+The reply bar is the Menu's box until its content needs more room, up to the
+stage's bottom gutter; past that it scrolls.
+
 ## The System layout
 
 Layout 4 holds the title screen's reading card in the speech bubble's box,
@@ -101,16 +126,15 @@ belongs in `<<player_line>>`.
 
 ## Trying a passage
 
-The scratch passages in `src/story.twee` (`Layouts`, `System content`, `Stage
-content` and their variants) are not linked from the story. Open one from the
+The unlinked sample passages in `src/story.twee` (`TextInputSample` and
+`TextInputSample reply`) are not part of the story. Open one from the
 browser console in the built story:
 
 ```js
-SugarCube.Engine.play("Layouts");
+SugarCube.Engine.play("TextInputSample");
 ```
 
-They exercise each layout, the reveal, the empty slots and the mode errors.
-`docs/verification.md` walks the same ground with what to look for.
+They exercise the System layout, a text prompt and its reply.
 
 Macro descriptions for the editor live in `story.twee-config.yaml`; update it
 when a macro's signature changes.

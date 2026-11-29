@@ -1,0 +1,111 @@
+:: StoryData
+{
+  "ifid": "794AF9B1-F87E-4792-B4ED-56D95D39EE46",
+  "format": "SugarCube",
+  "format-version": "2",
+  "start": "Title"
+}
+
+:: StoryTitle
+Cam Safety
+
+:: StoryInit
+/* Content macros: each records one stage slot's content (src/js/stage.js,
+   which writes the slots once per passage) and renders nothing into
+   #passages, so the stage owns all visible content; every story passage
+   is stage mode by default. Authoring is documented in docs/authoring.md;
+   story.twee-config.yaml carries
+   the descriptions the editor shows. */
+<<script>>
+(function () {
+	/* The published layout is the one the macros check: layout.js has already
+	   written it when the passage renders, and this passage's own
+	   <<set_layout>> has run by the time a line macro below it does. */
+	function layout() {
+		return Layout.current();
+	}
+
+	Macro.add("set_layout", {
+		handler : function () {
+			if (this.args.length === 0) {
+				return this.error("missing layout number (0-4)");
+			}
+			Layout.set(this.args[0]);
+		}
+	});
+
+	Macro.add("cam_line", {
+		handler : function () {
+			if (layout() === 4) {
+				return this.error("the System layout has no speech bubble; use <<system_line>>");
+			}
+			Stage.setCamLine(this.args[0]);
+		}
+	});
+
+	Macro.add("player_line", {
+		handler : function () {
+			Stage.setPlayerLine(this.args[0]);
+		}
+	});
+
+	Macro.add("system_line", {
+		handler : function () {
+			if (layout() !== 4) {
+				return this.error("a system message needs the System layout (<<set_layout 4>>); this passage is Layout " + layout());
+			}
+			Stage.setSystemLine(this.args[0]);
+		}
+	});
+
+	Macro.add("portrait", {
+		handler : function () {
+			if (layout() === 4) {
+				return this.error("the System layout composes no portrait");
+			}
+			Stage.setPortrait(this.args[0], this.args[1]);
+		}
+	});
+})();
+<</script>>
+
+:: Disclaimer
+<<set_layout 4>>
+<<system_line "This is a work of fiction. Names, characters, businesses, places, events and incidents are either the products of the author's imagination or used in a fictitious manner. Any resemblance to actual persons, living or dead, or actual events is purely coincidental.">>
+<<player_line "[[I Understand.->Consent]]">>
+
+:: Consent
+<<system_line "No information about you is stored or transmitted outside of your device.">>
+<<player_line "[[I Understand.->Intro]]">>
+
+:: Intro
+<<set_layout 0>>
+<<cam_line "Hi there! I'm cam. Your friendly safety assistant. What's your name?">>
+<<player_line "Your name, then Enter.<br><br><<textbox '$name' '' 'Greeting'>><br><br>[[Enter->Greeting]]">>
+
+:: Greeting
+<<cam_line "Nice to meet you $name! What brings you here today?">>
+<<player_line "[[I don't know.->DontKnow]]<br>[[I'm just curious->JustCurious]]">>
+
+:: DontKnow
+<<cam_line "Ah! Well no worries at all, maybe I can help provide some insight?">>
+<<player_line "[[Sure.->JustCurious]]">>
+
+:: JustCurious
+<<set_layout 0>>
+<<if visited("Privacy1") or visited("Security1")>>
+<<cam_line "Great! What would you like to learn more about?">>
+<<else>>
+<<cam_line "I do love an eager mind! Well, I'm here to help with all sorts of problems. What would you like to learn more about?">>
+<</if>>
+<<if not visited("Privacy1") and not visited("Security1")>>
+<<player_line "[[Privacy->Privacy1]]<br>[[Security->Security1]]">>
+<<elseif not visited("Privacy1")>>
+<<player_line "[[Privacy->Privacy1]]">>
+<<elseif not visited("Security1")>>
+<<player_line "[[Security->Security1]]">>
+<<else>>
+<<goto "Anxious1">>
+<</if>>
+
+

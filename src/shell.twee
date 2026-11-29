@@ -7,12 +7,12 @@
 	StoryInterface — this is the story's one and only; every passage renders
 	inside it.
 
-	Shell mode (default; the title and any non-checker passage): the compact
-	rail panel beside a centered reading card (shell.css).
+	Shell mode ([title] passages; the title is the story's only one): the
+	compact rail panel beside a centered reading card (shell.css).
 
-	Stage mode ([checker] passages that are not [title]; derived from the passage
-	tag classes SugarCube puts on <body> and published as body[data-stage-mode]):
-	the letterboxed .stage frame
+	Stage mode (every other passage, the configured default; derived from the
+	passage tag classes SugarCube puts on <body> and published as
+	body[data-stage-mode]): the letterboxed .stage frame
 	(stage.css), aspect-locked to the 2840:1700 design canvas. The slots:
 	the background — #tmem-bg, the existing animated checkerboard, declared
 	here and letterboxed into the same box by checker.css;

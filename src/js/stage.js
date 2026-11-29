@@ -62,10 +62,13 @@
   /* A Slot's inner prose box, by slot name: the box the writer puts the line
      in. A slot not named here is its own prose. The bubble and the system
      card grow their content in an inner box, and the system card's box is the
-     reading card's shared one. */
+     reading card's shared one. The reply has one too: its bar is a flex
+     column, and a line laid out by the inline formatter is what makes <br>
+     and inline runs behave the same in every engine. */
   var SLOT_PROSE = {
     bubble: "stage-bubble-prose",
     system: "reading-card-prose",
+    reply: "stage-reply-prose",
   };
 
   function createSlot(name) {
@@ -295,8 +298,9 @@
      (the Pixel frame's paper variant) and the line goes into the inner prose
      box the Slot's shape declares, so the paper stays fixed while a long line
      scrolls and never lands on its outline. The system card does the same
-     through the reading card's prose box; the reply bar is a single element
-     whose own box scrolls. */
+     through the reading card's prose box; the reply bar does the same through
+     its own prose box, so the line flows as prose rather than as a stack of
+     flex items. */
   function writeLine(s, html) {
     if (!s) {
       return null;
@@ -321,7 +325,7 @@
 
   /* ---- the default portrait: the layout's phase, in two poses ----------
      Cam's artwork is one GIF per phase, in a neutral and a talking pose.
-     A [checker] passage that omits <<portrait>> shows the current layout's
+     A stage-mode passage that omits <<portrait>> shows the current layout's
      neutral pose, so Cam is on stage without any per-passage wiring, and
      switches to the talking pose while the Reveal grows his line. An authored
      <<portrait>> pins one image for the whole passage instead; it has no

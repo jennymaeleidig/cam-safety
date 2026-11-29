@@ -1,9 +1,9 @@
-:: Title [title checker nobr]  {"position":"100,100"}
+:: Title [title nobr]  {"position":"100,100"}
 <div class="reading-card-prose">
 	<div class="title-screen">
 		<h1><<print Story.name>></h1>
 		<p>
-			<<link "Start" "Layout 0">><</link>>
+			<<link "Start" "Disclaimer">><</link>>
 			<<if Save.browser.size > 0>> · <<link "Load">><<run UI.saves()>>><</link>><</if>>
 		</p>
 		<!-- Licence terms, not decoration: the letter sounds and the checkerboard

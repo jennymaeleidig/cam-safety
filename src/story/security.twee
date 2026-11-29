@@ -1,0 +1,53 @@
+:: Security1
+<<set_layout 0>>
+<<cam_line "How do you prevent unwanted baddies from accessing your data?">>
+<<player_line "[[You-->Security2]]">>
+
+:: Security2
+<<set_layout 1>>
+<<cam_line "You install a security system!">>
+<<player_line "[[...->Security3]]">>
+
+:: Security3
+<<player_line "[[...Anyway. You were saying?->Security4]]">>
+
+:: Security4
+<<set_layout 0>>
+<<cam_line "Right! *Ahem* Like I was saying...">>
+<<player_line "[[Continue->Security5]]">>
+
+:: Security5
+<<set_layout 2>>
+<<cam_line "With all of the pesky bad actors out there,">>
+<<player_line "[[Continue->Security6]]">>
+
+:: Security6
+<<cam_line "you've gotta keep the key close to your chest.">>
+<<player_line "[[Continue->Security7]]">>
+
+:: Security7 
+<<set_layout 0>>
+<<cam_line "You know what I mean?">>
+<<player_line "[[I think so?->Security8]]">>
+
+:: Security8
+<<set_layout 2>>
+<<cam_line "For example, software is constantly getting updated.">>
+<<player_line "[[Sure.->Security9]]">>
+
+:: Security9 
+<<cam_line "Most minor updates to software are to patch *vulnerabilities*.">>
+<<player_line "[[Continue->Security10]]">>
+
+:: Security10
+<<cam_line "That is, removing the parts of the code that make it easier for people to steal your information.">>
+<<player_line "[[mhm...->Security11]]">>
+
+:: Security11
+<<set_layout 1>>
+<<cam_line "Although... these days it seems like AI agents are finding bugs and causing problems faster than we can keep up.">>
+<<player_line "[[Right...->Security12]]">>
+
+:: Security12
+<<cam_line "Well, regardless, bolstering security can help mitigate these risks.">>
+<<player_line "[[Sure, that makes sense.->JustCurious]]">>

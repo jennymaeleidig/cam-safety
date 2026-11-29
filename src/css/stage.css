@@ -9,9 +9,9 @@
    palette, the title screen, Cam's portrait framing and the player's dialogue
    border follow its visual-novel language. */
 
-/* ===== Stage — letterboxed visual-novel frame for [checker] passages =====
-   Shown only in stage mode: the current passage is tagged [checker] and not
-   [title]. That predicate is written down once, in stage-mode.js, which
+/* ===== Stage — letterboxed visual-novel frame for story passages =====
+   Shown only in stage mode: the current passage is anything but [title].
+   That predicate is written down once, in stage-mode.js, which
    derives it from the passage tag classes SugarCube puts on <body> and
    publishes it as body[data-stage-mode]; every rule below reads the
    attribute and never the classes. The title keeps the shell, so the story
@@ -341,7 +341,7 @@ body[data-layout="4"] {
   display: none;
 }
 
-/* Stage mode: the passage is tagged [checker] and not [title]. The attribute
+/* Stage mode: the passage is anything but [title]. The attribute
    is set by stage-mode.js on the lifecycle's start phase, before the passage
    renders, so the frame is already the visible mode when content arrives. */
 body[data-stage-mode] .stage {
@@ -472,7 +472,18 @@ body[data-stage-mode] {
      -50% here. The value is the bar's own width, so it lands on the centre
      whatever the rail measures. */
   width: calc(var(--rail-unit) * var(--rail-h) * var(--reply-width-scale));
-  height: calc(var(--rail-unit) * var(--rail-w));
+  /* The menu's box is the bar's floor, not its limit: a passage may put a
+     form in the reply (a textbox and its prompt take more than one line), so
+     the bar takes the height its content asks for and keeps the menu's height
+     when that is smaller. Below the top edge there is room to grow, bounded
+     by the stage's bottom gutter: past that the bar scrolls rather than
+     running off the stage. The cap is stated from the slot's own top so every
+     layout gets its own room without restating a number. */
+  min-height: calc(var(--rail-unit) * var(--rail-w));
+  max-height: calc(
+    var(--stage-h) - var(--stage-unit) * var(--slot-reply-top) -
+      var(--pixel-inset)
+  );
   transform: translateX(var(--slot-reply-shift-x, 0));
 }
 
@@ -646,11 +657,13 @@ body[data-layout="4"] .stage-cam-hand {
    <<player_line>> inherits the bar's ink, not the shell's dark-on-light
    page links. */
 .stage-reply[data-state="filled"] {
-  /* One element: its own box is the reading layout — a centred vertical stack
-     that scrolls instead of clipping a long line. */
+  /* One element whose box scrolls instead of clipping a line too long for
+     the cap above. The line itself flows in the inner prose box, so <br> and
+     inline runs lay out as prose in every engine; centring it is the box's
+     auto margins, which fall to zero when it is taller than the bar, so a
+     long reply starts at the top instead of losing its first line. */
   display: flex;
   flex-direction: column;
-  justify-content: center;
   overflow: auto;
   padding: calc(var(--stage-unit) * 20) calc(var(--stage-unit) * 40);
   font-size: calc(var(--stage-unit) * 38);
@@ -665,6 +678,14 @@ body[data-layout="4"] .stage-cam-hand {
   --pixel-frame-fill: var(--pixel-fill);
 }
 
+/* The reply's prose box: a block, so the line is laid out by the inline
+   formatter like any other passage prose. A flex column would make each
+   <br> a flex item — a height in Chrome, none in Firefox — so the blank
+   lines an author writes with <br><br> would vanish there. */
+.stage-reply-prose {
+  margin-block: auto;
+}
+
 .stage-bubble p,
 .stage-reply p {
   margin: 0;
@@ -673,6 +694,62 @@ body[data-layout="4"] .stage-cam-hand {
 .stage-bubble a,
 .stage-reply a {
   color: inherit;
+}
+
+/* A field the player types into, such as a <<textbox>> in a <<player_line>>.
+   The field is part of the bar's line, not a browser widget: it inherits the
+   bar's type and ink and drops the UA box, so a focused field is the bar's
+   green with a rule under the text rather than a white panel. The rule is the
+   focus mark — dim until focused, the bar's ink once it has focus — and the
+   caret is the only other addition. */
+.stage-reply input {
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-block;
+  width: 10ch;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 0.06em;
+  border: 0;
+  border-bottom: 0.08em solid rgba(245, 245, 247, 0.55);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  vertical-align: baseline;
+  caret-color: currentColor;
+}
+
+/* SugarCube's own sheet darkens every input on hover (`input:hover`) and, with
+   the outlines setting on, on focus too. That would give the bar's field a
+   grey panel of its own; here it stays the bar's green in every state, and
+   only the rule under the text moves: dim at rest, the bar's ink on focus. */
+.stage-reply input:hover {
+  border-color: transparent;
+  border-bottom-color: rgba(245, 245, 247, 0.55);
+  background-color: transparent;
+}
+
+.stage-reply input:focus,
+html[data-outlines] .stage-reply input:focus {
+  outline: none;
+  border-color: transparent;
+  border-bottom-color: var(--pixel-fill-ink);
+  background-color: transparent;
+}
+
+/* Selecting the typed text shows no highlight box either: the field is the
+   player's line, and the caret is the only mark on it. */
+.stage-reply input::selection {
+  background: transparent;
+}
+
+/* A held reply's prose is emptied while its paper waits. A field has no text
+   to empty, so it waits with the prose rather than standing alone in an empty
+   bar; land drops the class and the field returns with its line. */
+.stage-reply.is-revealing input {
+  visibility: hidden;
 }
 
 /* ---- the speech bubble's paper -----------------------------------------
