@@ -38,7 +38,7 @@ jobs:
       - name: Compile story
         env:
           TWEEGO_PATH: .storyformats
-        run: tweego -f sugarcube-2 -o dist/story.html src
+        run: tweego -f sugarcube-2 -o dist/index.html src
 
       - name: Add custom domain
         run: echo safezone.cam > dist/CNAME
