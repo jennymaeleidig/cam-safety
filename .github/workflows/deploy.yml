@@ -26,6 +26,7 @@ jobs:
           url=https://github.com/tmedwards/tweego/releases/latest/download
           curl -sL "$url/tweego-2.1.1-linux-x64.zip" -o /tmp/tweego.zip
           unzip -j /tmp/tweego.zip tweego -d /usr/local/bin
+          chmod +x /usr/local/bin/tweego
 
       - name: Copy assets
         run: |
