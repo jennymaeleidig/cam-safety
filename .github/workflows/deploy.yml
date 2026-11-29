@@ -1,0 +1,57 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Tweego
+        run: |
+          set -eu
+          url=https://github.com/tmedwards/tweego/releases/latest/download
+          curl -sL "$url/tweego-2.1.1-linux-x64.zip" -o /tmp/tweego.zip
+          unzip -j /tmp/tweego.zip tweego -d /usr/local/bin
+
+      - name: Copy assets
+        run: |
+          mkdir -p dist/images dist/fonts dist/music
+          cp -R include/images/. dist/images/
+          cp -R include/fonts/. dist/fonts/
+          cp -R include/music/. dist/music/
+
+      - name: Compile story
+        env:
+          TWEEGO_PATH: .storyformats
+        run: tweego -f sugarcube-2 -o dist/story.html src
+
+      - name: Add custom domain
+        run: echo flocksafety.cam > dist/CNAME
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
