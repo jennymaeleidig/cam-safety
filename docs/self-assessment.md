@@ -1,0 +1,43 @@
+# Final Project Description & Self-Assessment
+
+## What are the technical components of the project?
+
+For this piece, I ended up going with using the HTML story engine Twine. Since it's an HTML engine, the backbone of the project is HTML, CSS, and JavaScript. As an extension to the basic Twee compiler, I'm using a compiler written in Go called Tweego, and as an extension on the story format and syntax itself, I'm using SugarCube 2, which is kind of just a style for how to actually write different story passages.
+
+On top of that, there are some custom macros involved to shift the default layout, as well as make authoring a story with extensions to the message rendering a bit more intuitive. The two big ones are adding in an Animal Crossing–style animalese to the text, so that when it is spoken there is audible sound alongside that, and typewriter text, so that the text progressively displays as if somebody were speaking. There's also the dynamic layout: I wanted the interaction to feel very dynamic, and part of that means going against the Twine default, which is a single static layout as if you're reading text. Instead the position of the character can sort of move around, which kind of makes the piece feel a bit more alive and brings some motion into it.
+
+As for the character of Cam itself, the animations are GIFs of a few frames. I recorded with my partner like a 10-minute video of Cam, a Muppet with a police officer uniform, on a green screen backdrop. I then went through the video and extracted still frames, cleaned up those individual frames, masked them, and then to stylize them a bit more I used some Atkinson dithering, the one they used originally on the Macintosh to reduce the color space and information needed to store an image. This kind of helps it feed into the retro feel.
+
+## What ideas and concepts does the work explore or communicate?
+
+Originally, my motivation to create this work spawned from the anxiety that I felt towards Flock cameras and the ever-increasing surveillance state: the use of cameras and AI monitoring systems, all sorts of data collection techniques that are just kind of going on. I think a lot of this anxiety was sparked by the Flock cameras because they're a very visible, kind of warden-like, sentinel object that just sits there. They're noticeable because they have their own posts and logo on these cameras, and they're just static, pointed, and looking, so they're very present in I think now a lot of people's minds. I think it's a pretty common anxiety. Most people don't prefer to have their privacy invaded, though I know there is certainly a group of people of the idea that "oh, well, I don't really have anything to hide."
+
+That sort of sentiment is something that eventually, with this piece, I do want to touch on. I think ultimately the best hook is addressing that sort of sentence through the narrative I write, because at this point I think that might still be the most unique angle in terms of a story to work in here.
+
+## What are the formal components and how do they support the concept?
+
+Stylistically, a thread throughout a lot of if not most of my work is this not-necessarily-nostalgic retro theming, but more so lower-power, lower-end hardware that kind of presents itself naturally as a retro style, still very, very readable, and of course using modern tools. That's where techniques like sharp pixel rendering with nearest-neighbor upscaling come in, enforcing that as well as lower-bitrate audio and kind of just raw HTML, CSS techniques. Twine itself is over 15 years old at this point, and it hearkens back to designs and styles of that time in a form of collage. I used a lot of assets from various sources of different games and retro concepts, like the choice to use the Muppet itself, as well as borrowing from the Super Nintendo era of video games, the early 90s, to help create this cohesive theme for the style throughout the work.
+
+The irreverent, chatbot-like character is another formal choice. I wanted Cam to be a bit over-the-top silly, not necessarily outwardly meta but very conscious of who he is and what his purpose is, to challenge the typical stereotype of how we expect interactive assistants or chatbots to be.
+
+## What artistic work does your project take inspiration from?
+
+The piece draws from Animal Crossing in its animalese-style speech audio, from the original Macintosh in its use of Atkinson dithering, and from the Super Nintendo era of early-90s video games in its overall visual style. The Muppet itself, Cam in a police officer uniform, is another borrowed asset, collaged together with these other retro sources into the cohesive theme of the work.
+
+## What pitfalls and successes have you encountered so far?
+
+Early on I was considering making a duplicate of the Flock Safety website and posting it with a sort of spoofed domain, to effectively trick people into accessing it and then present them with loads of reporting and information, contrasting that against what the company's PR team itself is putting out. I tried a couple iterations of that using AI coding tools to mimic and clone the website. It did an okay job, but I wasn't really a big fan of it, because it didn't really feel like I was saying or doing very much.
+
+So instead I turned to a story-writing technique to parody the Flock sales chatbot, to sort of engage the user in a one-on-one conversation through misusing the concept of a chatbot, where it's supposed to help you, provide information and assistance, but is rather kind of revealing the truth about the scenario. I built out a prototype for that and demoed it for the midterm. The feedback was very helpful, and it kind of pushed me in the direction I ended up going with. The problem became that I was so focused on building the system that I didn't really even have much of a concept of where I wanted the narrative to go. So I kind of had to just sit with that for a while, and after reflecting, I decided to scrap that idea. After some reflection and iteration, I came up with what you see today.
+
+A success is the system itself: the framework for writing the story is now intuitive for me, and the existing infrastructure is there to continue work on this without needing to do too much technical work, rather just focusing on the story itself.
+
+## How does your project conform or diverge from your original idea?
+
+It diverges quite a bit. A lot has changed in the landscape since the Flock cameras first sparked this anxiety, probably about a year ago at this point. What carried over from the original concept was wanting this sort of irreverent chatbot character, something that goes against the common expectation, which now comes through in the awkward quirkiness of Cam. Because I had to pivot mid-semester, the current piece isn't fully complete, I would say. But the goal was to complete the game engine and systems at play, and in the brief interaction available at the moment, demonstrate what sort of features are possible: branching narrative choices, user input, dynamic camera positioning and motion, the one-on-one speaking interaction you can have with Cam, and Cam's personality. Really the only outstanding large piece of work is increasing the overall message length of the story itself and reaching a conclusion state, and like I said earlier, I want to hone in on the sentiment of the type of people who aren't as concerned about their privacy, or who worry that they don't have much to hide.
+
+## Where do you imagine this project existing to be accessible to the public?
+
+I see this work as a type of visual novel or a lightweight piece of interactive fiction, and so I think it's fair to characterize it as a game, in a sense. My goal with all my work, especially where possible, is to make it accessible to as many people as I can. That's part of the motivation for hosting the piece on a website itself, and from there the idea is that I can post it to itch.io, where it'll appear as a game in the catalog and people can come across and discover it as such.
+
+In terms of future work for the distribution, there's improving the support for mobile devices. It's not necessarily supported at the moment. It's more for wider, larger aspect ratios, things like 4:3 or 16:10 common on a desktop machine, but not the small real estate of a phone, because even if it were to fit, the text would be very small and illegible with a simple scale down. That's definitely something I'm aware of and brainstorming options on how to navigate. But for the moment, the default mode of interaction is a desktop computer on a web browser: a static layout, very simple interface.
